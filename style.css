@@ -41,3 +41,5 @@ label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}input,selec
 @media print{.side,.top .btn,.demo{display:none}.shell{display:block}}
 .mb{margin-bottom:16px}.mut{color:var(--mut)}.w100{width:100%}.pad{padding:30px}
 .dotb.f-ok{background:var(--ok)}.dotb.f-warn{background:var(--warn)}.dotb.f-bad{background:var(--bad)}
+.logo{flex-direction:column;align-items:stretch;gap:8px;padding:2px 4px 22px}.chip{background:#fff;border-radius:10px;padding:6px 10px}.chip img{display:block;width:100%;height:auto}.logo b{font-size:17px;padding-left:4px}
+.lgbox{background:#fff;border-radius:12px;text-align:center;padding:8px;margin-bottom:10px}.lgbox img{max-width:200px;height:auto}.lh{font-size:22px;text-align:center}.login .mut{text-align:center}
