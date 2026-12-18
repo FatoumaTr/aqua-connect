@@ -41,3 +41,19 @@ label{display:block;font-weight:600;font-size:12.5px;margin:12px 0 4px}input,sel
 .nav{flex:1;flex-direction:column;gap:2px;font-size:11px;padding:7px 4px;border-left:0;border-top:3px solid transparent;justify-content:center;position:relative}.nav.on{border-top-color:var(--acc)}.cnt{position:absolute;top:2px;right:8px;margin:0}
 .g2{grid-template-columns:1fr}.main{padding:12px}.usr,.env{display:none}.bt{border:0;padding:0}.m{min-width:46%}.ev{grid-template-columns:1fr;gap:0}}
 @media print{.bar,.side,.top .btn,.demo{display:none}.shell{display:block}}
+.bar .bl{height:40px;width:40px;border-radius:50%;background:none;padding:0}.lgbox{background:none;padding:0}.lgbox img{width:200px;height:200px;max-width:100%}
+.row2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end;padding:0 14px 14px;border-top:1px solid var(--line)}.row2 label{margin-top:12px}.card>.err{padding:0 14px 10px;margin:0}
+.nav .sm{display:none}.tag.warn{color:var(--warn);border-color:var(--warn);background:transparent}
+@media(max-width:860px){.row2{grid-template-columns:1fr 1fr}.nav .lg{display:none}.nav .sm{display:inline;font-size:10px}}
+.strip.nb{border:0;margin:0}.rowf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;padding:0 14px 14px;border-top:1px solid var(--line)}.rowf label{margin-top:12px}
+.ver{margin-top:auto;padding:10px 16px;color:var(--mut);font-size:11.5px}.ver.c{text-align:center;margin:12px 0 0;padding:0}
+@media(max-width:860px){.rowf{grid-template-columns:1fr 1fr}.side .ver{display:none}}
+/* Lot 1 UX et accessibilité */
+:root{--bord-champ:#6f7b8a}@media(prefers-color-scheme:dark){:root{--bord-champ:#7f8da0}}
+input,select{border-color:var(--bord-champ)}
+.cache{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.champ-erreur{margin:4px 0 0;color:var(--bad);font-size:12.5px;font-weight:700;line-height:1.35}
+[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 1px var(--bad)}
+h1[tabindex="-1"]:focus{outline:0}
+.tw{overflow-x:auto}.err.ok{color:var(--ok)}
+.t-ok,.t-warn,.t-bad{font-size:11.5px;font-weight:700}.t-ok{fill:var(--ok)}.t-warn{fill:var(--warn)}.t-bad{fill:var(--bad)}

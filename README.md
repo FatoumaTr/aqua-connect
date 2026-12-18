@@ -1,5 +1,7 @@
 # Aqua Connect — supervision de la borne ROBOTECH AQUA
 
+> Les scripts SQL sont dans `supabase/migrations/` : à lancer dans l'ordre (001, 002, 003) dans le SQL Editor de Supabase.
+
 Application web statique (HTML, CSS, JavaScript sans dépendance) + base Supabase sécurisée.
 Sans configuration, elle tourne en **mode démonstration** (données simulées).
 
@@ -37,3 +39,29 @@ Le jeton dure une heure : le renouveler (grant_type=refresh_token). Ne jamais me
 - Toutes les données affichées sont échappées (protection XSS) ; valeurs contrôlées côté base (contraintes CHECK).
 - Session dans `sessionStorage` (effacée à la fermeture de l'onglet), renouvelée automatiquement, déconnexion après 30 min d'inactivité.
 - Limites à connaître : GitHub Pages ne permet pas d'ajouter d'en-têtes HTTP ; faire tester l'application avant le pilote, et garder le projet Supabase à jour.
+
+## 6. Version 6 : mise à jour de la base et des fonctions
+1. SQL Editor : coller et lancer `mise-a-jour-v6.sql` (après `supabase.sql`). Il ajoute les formats (0,5 / 1,5 / 10 L), la durée de remplissage, l'alimentation, les alertes automatiques et les tâches de maintenance.
+2. Remplacer sur GitHub : `index.html`, `app.js`, `style.css`, `logo.png`, `favicon.png`. **Ne pas écraser votre `config.js`** (il contient vos clés).
+3. Mesures envoyées par l'ESP32 (champs de `POST /rest/v1/readings`) :
+   `{"litres":1.5,"format_l":1.5,"duree_s":19,"niveau_pct":68,"debit_lh":186,"fuite":false,"pompe_ok":true,"alim_ok":true}`
+   Une ligne par distribution, plus une ligne d'état (`litres":0`) toutes les minutes pour la supervision.
+4. Alertes créées automatiquement par la base : fuite, niveau bas, pompe, alimentation, débit sous 70 % de la cible, absence de débit, filtre à 90 % ou plus.
+
+## 7. Notification par e-mail (facultatif)
+Il faut un compte Resend (resend.com) et la CLI Supabase.
+1. `supabase functions deploy notify-alert --no-verify-jwt`
+2. `supabase secrets set WEBHOOK_SECRET=<mot-long-aléatoire> RESEND_API_KEY=<clé> MAIL_FROM="Robotech Aqua <alertes@votre-domaine>" APP_URL=https://fatoumatr.github.io/aqua-connect/`
+3. Supabase > Database > Webhooks > Create : table `alertes`, événement INSERT, type Edge Function `notify-alert`, en-tête `x-webhook-secret` = la même valeur.
+Les e-mails partent pour les comptes `admin` et `technicien`, uniquement pour les alertes graves. Ces étapes n'ont pas été testées ici : essayez avec une alerte de test.
+
+## 8. Version 7
+1. SQL Editor : lancer `supabase/migrations/003_v7.sql` (après 001 et 002). Les deux dernières lignes activent pg_cron ; si elles échouent, activer l'extension « pg_cron » dans Database > Extensions puis relancer ces deux lignes.
+2. Remplacer sur GitHub : `index.html`, `app.js`, `style.css`, `logo.png`, `favicon.png`, `CHANGELOG.md`, et ajouter `tests/` et `.github/`. **Ne pas écraser `config.js`.**
+3. L'ESP32 peut maintenant envoyer l'heure de la mesure (`"ts":"2026-12-20T09:15:00Z"`, entre 7 jours avant et 5 minutes après l'heure du serveur) : utile pour renvoyer les mesures gardées en mémoire après une coupure du réseau.
+4. Réglages à compléter (page Réglages, administrateur) : horaires d'ouverture, bouteille de référence, prix de la bouteille et coût mensuel (facultatifs : sinon les indicateurs affichent « Non renseigné »).
+5. Tests : `npm install --no-save jsdom && node tests/smoke.js` (exécutés aussi automatiquement par GitHub Actions à chaque push).
+
+## 9. Version 7.1 (UX et accessibilité)
+Remplacer `index.html`, `app.js`, `style.css`, `CHANGELOG.md`, `tests/` et `.github/`. Aucune migration SQL. Ne pas écraser `config.js`.
+Tests : `npm install --no-save jsdom axe-core && node tests/smoke.js && node tests/a11y.test.js`.
