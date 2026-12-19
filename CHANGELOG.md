@@ -1,4 +1,6 @@
 # Journal des changements
+## 7.1.1 (outils, sans changement de l'appli)
+- Vérification de mise en service avec test des droits, simulateur de borne, données de test, démo locale, mode d'emploi et script de démonstration.
 ## 7.1 (lot 1 UX et accessibilité)
 - Nouveau logo (badge rond bleu et or).
 - Navigation : une adresse par page (#/alertes), bouton Retour du navigateur, titre de l'onglet par page, focus sur le titre après chaque changement de page.

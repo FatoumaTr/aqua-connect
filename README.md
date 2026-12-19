@@ -65,3 +65,12 @@ Les e-mails partent pour les comptes `admin` et `technicien`, uniquement pour le
 ## 9. Version 7.1 (UX et accessibilité)
 Remplacer `index.html`, `app.js`, `style.css`, `CHANGELOG.md`, `tests/` et `.github/`. Aucune migration SQL. Ne pas écraser `config.js`.
 Tests : `npm install --no-save jsdom axe-core && node tests/smoke.js && node tests/a11y.test.js`.
+
+## 10. Outils de mise en service et de démonstration (dossier `outils/`, `docs/`)
+Python 3 suffit, rien à installer.
+- `python3 outils/verifier_mise_en_service.py` : teste sur la vraie base ce qu'un visiteur, un lecteur, un technicien, un administrateur et la borne peuvent faire (lecture, écriture, actions, inscriptions). Les mots de passe sont demandés au clavier. Code de sortie 1 s'il y a un échec.
+- `python3 outils/simulateur_borne.py --rapide` : simule la borne (distributions, niveau, débit). Options : `--evenement fuite|niveau-bas|pompe|alimentation|debit-faible|absence-debit --une-fois`, `--rattrapage 30` (mesures datées dans le passé). Il écrit dans la vraie base et affiche à la fin le SQL de nettoyage.
+- `outils/donnees-test-v7.sql` : 30 jours de données de test (borne_id 99, préfixe [TEST]) ; `outils/nettoyer-donnees-test.sql` les efface.
+- `bash outils/lancer_demo_locale.sh` : plan B, version démonstration locale sur http://localhost:8080.
+- `docs/MODE_EMPLOI.md` : mode d'emploi pour l'équipe. `docs/SCRIPT_DEMO.md` : liste de contrôle, script de 90 secondes et questions probables.
+- Test des outils : `python3 tests/test_outils.py` (contre un faux serveur, sans réseau).
